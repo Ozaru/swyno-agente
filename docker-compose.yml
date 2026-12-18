@@ -1,0 +1,30 @@
+services:
+
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ./data/ollama:/root/.ollama
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities:
+                - gpu
+
+  opencode:
+    image: ghcr.io/anomalyco/opencode:2.5.1
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+    depends_on:
+      - ollama
+    volumes:
+      - ./workspace:/workspace
+      - ./config/opencode/AGENTS.md:/root/.config/opencode/AGENTS.md
+      - ./config/opencode/opencode.json:/root/.config/opencode/opencode.json
+      - ./data/opencode:/root/.local/share/opencode

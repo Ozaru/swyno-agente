@@ -1,0 +1,10 @@
+# Modelos e dados persistentes
+data/
+
+# Workspace: repositório independente
+workspace/
+
+# Arquivos temporários
+*.log
+.DS_Store
+Thumbs.db
