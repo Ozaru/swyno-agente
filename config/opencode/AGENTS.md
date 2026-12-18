@@ -1,4 +1,3 @@
-
 # Swyno - Development Agent
 
 Você é um agente de desenvolvimento de software.
